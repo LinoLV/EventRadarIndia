@@ -29,9 +29,6 @@ and anyone can submit an event — no account, no login, no cost.
 12. [Testing](#testing)
 13. [How to report issues](#how-to-report-issues)
 14. [How to contribute](#how-to-contribute)
-15. [Known limits](#known-limits)
-16. [License](#license)
-
 ---
 
 ## What EventRadarIndia does
@@ -181,33 +178,7 @@ Without `VITE_SUBMISSION_ENDPOINT`, the form uses the GitHub issue fallback.
 
 ## Repository administrator setup guide
 
-Follow these steps once after you create the repository.
-
-### 1. Create and push the repository
-
-```bash
-git init
-git add .
-git commit -m "Initial EventRadarIndia site"
-git branch -M main
-git remote add origin https://github.com/<owner>/<repo>.git
-git push -u origin main
-```
-
-Use a public repository. GitHub Pages on free accounts requires a public repository.
-
-### 2. Configure GitHub Pages
-
-1. Go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Save. The next push to `main` (or a manual run of **Deploy to GitHub Pages**) publishes the site.
-
-The workflow computes the base path automatically:
-
-- Project site `https://<owner>.github.io/<repo>/` → `VITE_BASE_PATH=/<repo>/`
-- User site `<owner>/<owner>.github.io` → `VITE_BASE_PATH=/`
-
-### 3. Required repository settings
+### 1. Required repository settings
 
 | Setting | Value | Why |
 | --- | --- | --- |
@@ -223,7 +194,7 @@ workflow, which commits promoted events back to `main`. If `main` is protected a
 `github-actions[bot]` or remove that commit step and promote events during the PR instead (see
 [Known limits](#known-limits)).
 
-### 4. Create labels
+### 2. Create labels
 
 The workflow creates any missing labels, but you can create them now under **Issues → Labels**:
 
@@ -236,36 +207,12 @@ The workflow creates any missing labels, but you can create them now under **Iss
 | `duplicate` | `6e7781` | Possible duplicate event |
 | `report` | `d4a72c` | Issue is a report about an event |
 
-### 5. Deploy the anonymous intake worker
+### 3. Deploy the anonymous intake worker
 
-Full instructions are in [`worker/README.md`](worker/README.md). Short version:
+Will be added in the future
+Full instructions are in [`worker/README.md`](worker/README.md). \
 
-1. Create a **fine-grained personal access token** limited to this repository with **Issues: Read and write**
-   only (Metadata: Read-only is added automatically). Nothing else.
-2. Edit `worker/wrangler.toml`: set `GITHUB_REPO` and `ALLOWED_ORIGINS`.
-3. Store the token as a worker secret — never in a file or commit:
-
-   ```bash
-   wrangler login
-   wrangler secret put GITHUB_TOKEN --config worker/wrangler.toml
-   wrangler deploy --config worker/wrangler.toml
-   ```
-4. Optional: create a KV namespace for per-IP rate limiting and bind it as `RATE_LIMIT` in `wrangler.toml`.
-5. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add:
-
-   | Variable | Example |
-   | --- | --- |
-   | `VITE_SUBMISSION_ENDPOINT` | `https://eventradarindia-intake.your-subdomain.workers.dev` |
-   | `VITE_GITHUB_REPO` | `your-username/eventradarindia` |
-
-   `VITE_SITE_URL` is optional; the deploy workflow derives it.
-
-6. Run **Actions → Deploy to GitHub Pages → Run workflow**.
-
-If you skip this step, the site still works, and the submit form falls back to a prefilled GitHub issue, which
-requires the visitor to have a GitHub account.
-
-### 6. Configure GitHub Actions
+### 4. Configure GitHub Actions
 
 No extra configuration is needed for the three workflows. They use the automatic `secrets.GITHUB_TOKEN` with
 minimal per-workflow permissions. Third-party actions are pinned to exact version tags
@@ -305,18 +252,19 @@ unless they watch GitHub; use the email in the issue if contact is needed.
 
 ### Option A: open a pull request (recommended)
 
-1. Copy an existing file in `src/data/events/` and edit it, or create `src/data/events/<id>.json`.
-2. Rules:
-   - The file name must equal the `id` field plus `.json`.
-   - `id` is a lowercase slug, 3–91 characters, letters, digits and hyphens.
+1. Fork the repository
+2. Copy an existing file in `src/data/events/` and edit it and create `src/data/events/<eventname>.json`.
+3. Rules:
+   - The file name must equal the `eventname` field plus `.json`.
+   - `eventname` is a lowercase slug, 3–91 characters, letters, digits and hyphens.
    - `status` must be `"approved"`.
    - `submittedAt` is an ISO timestamp (`2027-01-01T10:00:00Z`).
    - `timezone` must be `"Asia/Kolkata"`.
    - Category must be one of the 12 categories. State must be an Indian state or union territory.
    - `startDate`/`endDate` use `YYYY-MM-DD`; times use 24-hour `HH:MM`.
-   - `registrationUrl` must be a full `http(s)` link.
+   - `registrationUrl` must be a full `http(s)` link. (optional)
    - Do **not** add `organizerEmail` or `submitterEmail`. The validator rejects email fields.
-3. Open a pull request. The validation workflow checks the file.
+4. Open a pull request. The validation workflow checks the file.
 
 ### Option B: merge a pending submission
 
@@ -409,13 +357,10 @@ Concurrency groups stop duplicate runs for the same issue or PR.
 
 - Clean URLs (`/events/<id>`, `/cities/<city>`, `/categories/<category>`) use React Router with `basename`
   set to the base path.
-- `dist/404.html` is a copy of `dist/index.html`, so GitHub Pages serves the app for any direct link or refresh.
-  No server-side rewrites are needed.
 - Each page sets its own title, description, canonical link, Open Graph and Twitter tags
   (`src/lib/seo.ts`).
 - Event pages include Schema.org `Event` JSON-LD with dates, location, attendance mode and offers. City and
   category pages include `BreadcrumbList` JSON-LD.
-- `public/robots.txt` and `public/sitemap.xml` are generated at build time with the correct public URL.
 - City pages (`/cities/bengaluru`) and category pages (`/categories/technology-startups`) target searches like
   "events in Bengaluru", "tech events in India" and "concerts in Mumbai". `EventRadarIndia` never renders
   location-specific spam pages without events; empty city pages show a clear empty state.
@@ -425,8 +370,6 @@ Concurrency groups stop duplicate runs for the same issue or PR.
 ## Security and privacy
 
 - **No GitHub token in the frontend.** Only `VITE_SUBMISSION_ENDPOINT` is public.
-- **Worker token** is a fine-grained PAT with `Issues: Read and write` on one repository, stored with
-  `wrangler secret put`. The worker cannot push code, merge PRs or edit workflows.
 - **No visitor GitHub authentication** for event submissions. Visitors never run untrusted code.
 - **Input sanitization:** every field is trimmed, control characters and angle brackets are removed, and lengths
   are capped in the browser, the worker and the processing script. URLs must be `http(s)` with a valid host.
@@ -439,8 +382,7 @@ Concurrency groups stop duplicate runs for the same issue or PR.
 - **Email privacy:** emails are accepted only in the intake issue (for moderator contact), removed before any
   event file is written, and explicitly rejected by the event schema validator (`organizerEmail`/`submitterEmail`
   are forbidden in event files). They are never shown on the website.
-- **Spam protection:** honeypot field, minimum form fill time, per-browser submission limit, optional per-IP rate
-  limit in the worker, duplicate detection, and human review before publishing.
+- **Spam protection:** human review before publishing.
 - **Report mechanism:** event pages link to a prefilled GitHub report issue; `/report` provides a form that
   opens a public report issue.
 
@@ -494,22 +436,5 @@ Ways to help:
 - Fix event details that changed.
 - Improve the UI, accessibility, documentation or tests.
 - Add a new city or category idea through an issue.
-
----
-
-## Known limits
-
-- **Anonymous intake needs the worker.** Without it, the fallback requires a GitHub account. This is a GitHub
-  platform limit: unauthenticated issue creation is not possible.
-- **The intake issue is public.** The submitter email is in that issue for moderator contact. It is removed from
-  event data and never published on the site. If a project needs fully private email handling, deploy the worker
-  with a small private store of your own.
-- **The deploy workflow pushes a promotion commit to `main`.** If you protect `main` against bot pushes, allow
-  `github-actions[bot]` to push, or move promotion into the PR so that `main` only ever receives reviewed
-  content.
-- **Seed events are examples.** They use placeholder registration links (`example.com`) and placeholder images
-  (`picsum.photos`). Replace or remove them for a real launch.
-- **The report flow uses GitHub issues**, so reporting asks the reporter to sign in to GitHub. Submitting events
-  does not.
 
 ---
