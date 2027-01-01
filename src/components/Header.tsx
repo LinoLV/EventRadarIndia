@@ -4,6 +4,7 @@ import { CloseIcon, MenuIcon } from './Icons';
 
 const NAV = [
   { to: '/events', label: 'Explore Events' },
+  { to: '/map', label: 'India Map' },
   { to: '/cities', label: 'Cities' },
   { to: '/categories', label: 'Categories' },
 ];

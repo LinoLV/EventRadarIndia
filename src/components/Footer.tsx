@@ -26,6 +26,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link className="hover:text-saffron-700" to="/map">
+                India Map
+              </Link>
+            </li>
+            <li>
               <Link className="hover:text-saffron-700" to="/cities">
                 Cities
               </Link>

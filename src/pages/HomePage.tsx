@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import EventCard from '../components/EventCard';
+import IndiaEventMap from '../components/IndiaEventMap';
 import { SectionHeading } from '../components/Section';
 import { ArrowRightIcon, SearchIcon, MapPinIcon } from '../components/Icons';
 import { ALL_EVENTS, getCitySummaries } from '../lib/events';
@@ -240,6 +241,19 @@ export default function HomePage() {
       </section>
 
       <section className="border-t border-ink/10 bg-cream py-14 sm:py-20">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Events on the map"
+            title="See where India is happening"
+            description="Every pin marks a city with published events. Open the map to explore each location."
+            to="/map"
+            linkLabel="Open interactive map"
+          />
+          <IndiaEventMap events={ALL_EVENTS} compact />
+        </div>
+      </section>
+
+      <section className="border-t border-ink/10 py-14 sm:py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow="Upcoming events"
