@@ -59,12 +59,13 @@ export function useSeo(input: SeoInput): void {
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:type', type);
     upsertMeta('property', 'og:url', canonical);
-    if (image) upsertMeta('property', 'og:image', image);
+    const iconImage = image || new URL(`${import.meta.env.BASE_URL || '/'}icon.png`, window.location.origin).href;
+    upsertMeta('property', 'og:image', iconImage);
 
     upsertMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary');
     upsertMeta('name', 'twitter:title', fullTitle);
     upsertMeta('name', 'twitter:description', description);
-    if (image) upsertMeta('name', 'twitter:image', image);
+    upsertMeta('name', 'twitter:image', iconImage);
 
     const scriptId = 'eventradar-jsonld';
     const existing = document.getElementById(scriptId);

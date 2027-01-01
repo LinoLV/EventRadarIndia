@@ -10,10 +10,13 @@
       content="EventRadarIndia is a free community-powered guide to events across India. Find music, festivals, tech meetups, workshops and more in your city."
     />
     <meta name="robots" content="index, follow" />
+    <meta name="site-icon-path" content="%BASE_URL%icon.png" />
     <link
+      id="site-icon"
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f97316'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='white'/%3E%3C/svg%3E"
     />
+    <link id="site-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f97316'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='white'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -40,6 +43,7 @@
       window.addEventListener('error', function (event) {
         var target = event.target;
         if (!target || (target.tagName !== 'SCRIPT' && target.tagName !== 'LINK')) return;
+        if (target.id === 'site-icon' || target.id === 'site-apple-icon') return;
         if (document.getElementById('asset-load-error')) return;
         var box = document.createElement('div');
         box.id = 'asset-load-error';
@@ -47,6 +51,18 @@
         box.innerHTML = '<h1 style="font-size:1.4rem;font-weight:700;margin-bottom:.5rem">Site assets could not be loaded</h1><p>If you are on GitHub Pages, set Settings &rarr; Pages &rarr; Build and deployment &rarr; Source to <strong>GitHub Actions</strong>, then re-run the Deploy to GitHub Pages workflow. Also verify the repository base path.</p>';
         document.body.appendChild(box);
       }, true);
+      var iconPath = document.querySelector('meta[name="site-icon-path"]');
+      if (iconPath) {
+        var iconUrl = iconPath.getAttribute('content');
+        var iconProbe = new Image();
+        iconProbe.onload = function () {
+          var icon = document.getElementById('site-icon');
+          var apple = document.getElementById('site-apple-icon');
+          if (icon) icon.setAttribute('href', iconUrl);
+          if (apple) apple.setAttribute('href', iconUrl);
+        };
+        iconProbe.src = iconUrl;
+      }
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>

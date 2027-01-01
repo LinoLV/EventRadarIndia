@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+function repoPath(path: string): string {
+  return resolve(ROOT, path);
+}
+
+function readRepo(path: string): string {
+  return readFileSync(repoPath(path), 'utf8');
+}
 
 type Workflow = {
   name?: string;
@@ -17,7 +29,7 @@ type Workflow = {
 };
 
 function loadWorkflow(path: string): Workflow {
-  return parse(readFileSync(path, 'utf8')) as Workflow;
+  return parse(readRepo(path)) as Workflow;
 }
 
 const VALIDATE = loadWorkflow('.github/workflows/validate-event.yml');
@@ -40,7 +52,7 @@ describe('workflow files exist and parse', () => {
     '.github/workflows/process-event-submission.yml',
     '.github/workflows/deploy.yml',
   ])('%s is valid YAML with jobs', (path) => {
-    expect(existsSync(path)).toBe(true);
+    expect(existsSync(repoPath(path))).toBe(true);
     const wf = loadWorkflow(path);
     expect(wf.name).toBeTruthy();
     expect(Object.keys(wf.jobs).length).toBeGreaterThan(0);
@@ -79,7 +91,7 @@ describe('process-event-submission.yml', () => {
   it('never pushes to main and does not use pull_request_target', () => {
     expect(runText(PROCESS)).not.toContain('git push origin HEAD:main');
     expect(runText(PROCESS)).not.toContain('git push origin main');
-    const raw = readFileSync('.github/workflows/process-event-submission.yml', 'utf8');
+    const raw = readRepo('.github/workflows/process-event-submission.yml');
     expect(raw).not.toContain('pull_request_target');
   });
 
@@ -122,7 +134,7 @@ describe('validate-event.yml', () => {
     const text = runText(VALIDATE);
     expect(text).not.toContain('--add-label approved');
     expect(text).not.toContain('--add-label "approved"');
-    const labels = readFileSync('scripts/pr-labels.ts', 'utf8');
+    const labels = readRepo('scripts/pr-labels.ts');
     expect(labels).not.toContain("toAdd.push('approved')");
   });
 });
@@ -182,27 +194,27 @@ describe('action pinning and secrets', () => {
       '.github/workflows/process-event-submission.yml',
       '.github/workflows/deploy.yml',
     ]) {
-      const raw = readFileSync(path, 'utf8');
+      const raw = readRepo(path);
       expect(raw, path).not.toMatch(/ghp_[A-Za-z0-9]{20,}/);
       expect(raw, path).not.toMatch(/github_pat_[A-Za-z0-9_]{20,}/);
     }
-    expect(readFileSync('.github/workflows/validate-event.yml', 'utf8')).toContain('secrets.GITHUB_TOKEN');
-    expect(readFileSync('.github/workflows/process-event-submission.yml', 'utf8')).toContain('secrets.GITHUB_TOKEN');
-    expect(readFileSync('.github/workflows/deploy.yml', 'utf8')).not.toContain('secrets.GITHUB_TOKEN');
+    expect(readRepo('.github/workflows/validate-event.yml')).toContain('secrets.GITHUB_TOKEN');
+    expect(readRepo('.github/workflows/process-event-submission.yml')).toContain('secrets.GITHUB_TOKEN');
+    expect(readRepo('.github/workflows/deploy.yml')).not.toContain('secrets.GITHUB_TOKEN');
   });
 
   it('frontend code never contains a token or secret', () => {
     for (const path of ['src/lib/config.ts', 'src/lib/api.ts', 'src/pages/SubmitPage.tsx']) {
-      const raw = readFileSync(path, 'utf8');
+      const raw = readRepo(path);
       expect(raw, path).not.toMatch(/ghp_|github_pat_|GITHUB_TOKEN|Authorization/i);
     }
-    const config = readFileSync('src/lib/config.ts', 'utf8');
+    const config = readRepo('src/lib/config.ts');
     const vars = [...config.matchAll(/import\.meta\.env\.(VITE_[A-Z_]+)/g)].map((m) => m[1]);
     expect(vars.sort()).toEqual(['VITE_GITHUB_REPO', 'VITE_SITE_URL', 'VITE_SUBMISSION_ENDPOINT']);
   });
 
   it('the worker keeps the GitHub token as an environment secret and calls the issues API only', () => {
-    const worker = readFileSync('worker/src/index.js', 'utf8');
+    const worker = readRepo('worker/src/index.js');
     expect(worker).not.toMatch(/ghp_|github_pat_/);
     expect(worker).toContain('env.GITHUB_TOKEN');
     expect(worker).toContain('https://api.github.com/repos/');
@@ -216,20 +228,20 @@ describe('action pinning and secrets', () => {
 
 describe('templates and docs', () => {
   it('provides a pull request template with the moderation checklist', () => {
-    const tpl = readFileSync('.github/pull_request_template.md', 'utf8');
+    const tpl = readRepo('.github/pull_request_template.md');
     expect(tpl).toContain('approved');
     expect(tpl).toContain('needs-review');
     expect(tpl).toContain('pending-events/');
   });
 
   it('provides a report issue template', () => {
-    expect(existsSync('.github/ISSUE_TEMPLATE/report.yml')).toBe(true);
-    const tpl = readFileSync('.github/ISSUE_TEMPLATE/report.yml', 'utf8');
+    expect(existsSync(repoPath('.github/ISSUE_TEMPLATE/report.yml'))).toBe(true);
+    const tpl = readRepo('.github/ISSUE_TEMPLATE/report.yml');
     expect(tpl).toContain('labels: ["report"]');
   });
 
   it('has a non-empty README with the key sections', () => {
-    const readme = readFileSync('README.md', 'utf8');
+    const readme = readRepo('README.md');
     for (const section of [
       'How anonymous submissions work',
       'GitHub Pages',

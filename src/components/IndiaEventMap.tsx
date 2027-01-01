@@ -2,7 +2,7 @@ import { useMemo, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { EventRecord } from '../types/event';
 import { formatEventDates } from '../lib/eventUtils';
-import { INDIA_OUTLINE_PATH, MAP_HEIGHT, MAP_WIDTH, buildMapData } from '../lib/indiaMap';
+import { INDIA_STATES, MAP_HEIGHT, MAP_WIDTH, buildMapData } from '../lib/indiaMap';
 import { ArrowRightIcon, MapPinIcon } from './Icons';
 
 interface IndiaEventMapProps {
@@ -44,10 +44,10 @@ export default function IndiaEventMap({ events, compact = false }: IndiaEventMap
           </defs>
 
           <g stroke="#ea580c" strokeOpacity="0.08" strokeWidth="1" strokeDasharray="4 6">
-            {[110, 200, 290, 380, 470].map((y) => (
+            {[120, 220, 320, 420, 520, 620].map((y) => (
               <line key={`lat-${y}`} x1="0" y1={y} x2={MAP_WIDTH} y2={y} />
             ))}
-            {[120, 210, 300, 390, 480].map((x) => (
+            {[100, 200, 300, 400, 500].map((x) => (
               <line key={`lon-${x}`} x1={x} y1="0" x2={x} y2={MAP_HEIGHT} />
             ))}
           </g>
@@ -60,20 +60,26 @@ export default function IndiaEventMap({ events, compact = false }: IndiaEventMap
             letterSpacing="3"
             className="select-none"
           >
-            <text x="72" y="392" transform="rotate(-48 72 392)">ARABIAN SEA</text>
-            <text x="470" y="360" transform="rotate(40 470 360)">BAY OF BENGAL</text>
-            <text x="230" y="585" letterSpacing="4">INDIAN OCEAN</text>
+            <text x="20" y="520" transform="rotate(-50 20 520)">ARABIAN SEA</text>
+            <text x="355" y="500" transform="rotate(30 355 500)">BAY OF BENGAL</text>
+            <text x="260" y="675" letterSpacing="4">INDIAN OCEAN</text>
           </g>
 
-          <path
-            d={INDIA_OUTLINE_PATH}
-            fill="url(#india-map-land)"
-            stroke="#c2410c"
-            strokeOpacity="0.55"
-            strokeWidth="2"
-            strokeLinejoin="round"
-            filter="url(#india-map-shadow)"
-          />
+          <g filter="url(#india-map-shadow)">
+            {INDIA_STATES.map((state) => (
+              <path
+                key={state.id}
+                d={state.path}
+                fill="url(#india-map-land)"
+                stroke="#c2410c"
+                strokeOpacity="0.48"
+                strokeWidth="1.1"
+                strokeLinejoin="round"
+              >
+                <title>{state.name}</title>
+              </path>
+            ))}
+          </g>
 
           {points.map((point) => {
             const isSelected = selected?.slug === point.slug;
