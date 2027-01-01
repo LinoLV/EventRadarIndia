@@ -1,0 +1,19 @@
+name = "eventradarindia-intake"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+# Change both values before you deploy.
+GITHUB_REPO = "your-username/eventradarindia"
+ALLOWED_ORIGINS = "https://your-username.github.io,http://localhost:5173"
+
+# Optional: per-IP rate limiting (4 submissions per 10 minutes).
+# 1. Run: wrangler kv namespace create RATE_LIMIT
+# 2. Uncomment and paste the id:
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "<paste-kv-id-here>"
+
+# The GitHub token is NOT stored here. Set it as a secret:
+#   wrangler secret put GITHUB_TOKEN

@@ -1,0 +1,23 @@
+{
+  "id": "coimbatore-sunrise-bird-walk-coimbatore-2027",
+  "title": "Coimbatore Sunrise Bird Walk",
+  "description": "An early morning guided bird walk for beginners. Bring binoculars if you have them, wear comfortable shoes and carry water. Limited to thirty participants.",
+  "category": "Community Events",
+  "city": "Coimbatore",
+  "state": "Tamil Nadu",
+  "venue": "Kovai Kutralam Falls",
+  "address": "Siruvani Main Road, Coimbatore 641101",
+  "startDate": "2027-01-24",
+  "endDate": "2027-01-24",
+  "startTime": "06:00",
+  "endTime": "08:30",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/coimbatore-bird-walk",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-nature1/1200/800",
+  "organizer": "Kovai Nature Club",
+  "status": "approved",
+  "submittedAt": "2026-12-17T10:00:00Z"
+}

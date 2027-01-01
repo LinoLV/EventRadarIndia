@@ -1,0 +1,23 @@
+{
+  "id": "remote-work-india-summit-bengaluru-2027",
+  "title": "Remote Work India Summit",
+  "description": "A hybrid summit on distributed teams, async tools and hiring across India. Attend online for free or join the in-person watch party in Bengaluru.",
+  "category": "Technology & Startups",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "venue": "Online and Bengaluru Watch Party",
+  "address": "WeWork Galaxy, Residency Road, Bengaluru 560025",
+  "startDate": "2027-02-24",
+  "endDate": "2027-02-24",
+  "startTime": "15:00",
+  "endTime": "19:00",
+  "timezone": "Asia/Kolkata",
+  "eventType": "hybrid",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/remote-work-summit",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-remote1/1200/800",
+  "organizer": "Remote India Network",
+  "status": "approved",
+  "submittedAt": "2026-12-16T10:00:00Z"
+}

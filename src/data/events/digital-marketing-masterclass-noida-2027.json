@@ -1,0 +1,23 @@
+{
+  "id": "digital-marketing-masterclass-noida-2027",
+  "title": "Digital Marketing Masterclass",
+  "description": "A practical online masterclass on SEO, content marketing and paid ads for small business owners. Includes a live Q and A and a downloadable playbook.",
+  "category": "Education",
+  "city": "Noida",
+  "state": "Uttar Pradesh",
+  "venue": "Online (Google Meet)",
+  "address": "",
+  "startDate": "2027-02-06",
+  "endDate": "2027-02-06",
+  "startTime": "11:00",
+  "endTime": "14:00",
+  "timezone": "Asia/Kolkata",
+  "eventType": "online",
+  "priceType": "paid",
+  "price": 499,
+  "registrationUrl": "https://example.com/digital-marketing-masterclass",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-marketing1/1200/800",
+  "organizer": "Growth Sathi",
+  "status": "approved",
+  "submittedAt": "2026-12-22T10:00:00Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ahmedabad-kite-and-craft-festival-ahmedabad-2027",
+  "title": "Ahmedabad Kite and Craft Festival",
+  "description": "Uttarayan celebrations on the Sabarmati riverfront with kite flying, roped kite fights, craft stalls and Gujarati folk music from noon to sundown.",
+  "category": "Festivals",
+  "city": "Ahmedabad",
+  "state": "Gujarat",
+  "venue": "Sabarmati Riverfront",
+  "address": "Riverfront Event Ground, Ahmedabad 380005",
+  "startDate": "2027-01-14",
+  "endDate": "2027-01-15",
+  "startTime": "08:00",
+  "endTime": "19:00",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/amdavad-kite-festival",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-kite1/1200/800",
+  "organizer": "Amdavad Culture Collective",
+  "status": "approved",
+  "submittedAt": "2026-12-15T10:00:00Z"
+}

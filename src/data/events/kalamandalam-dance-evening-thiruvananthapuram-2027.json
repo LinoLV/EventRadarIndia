@@ -1,0 +1,23 @@
+{
+  "id": "kalamandalam-dance-evening-thiruvananthapuram-2027",
+  "title": "Kalamandalam Dance Evening",
+  "description": "An evening of Kathakali and Mohiniyattam by senior dancers, with a short introduction to the stories and mudras for new audiences.",
+  "category": "Art & Culture",
+  "city": "Thiruvananthapuram",
+  "state": "Kerala",
+  "venue": "Nishagandhi Auditorium",
+  "address": "Kanakakkunnu Palace, Thiruvananthapuram 695033",
+  "startDate": "2027-02-20",
+  "endDate": "2027-02-20",
+  "startTime": "18:00",
+  "endTime": "20:30",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/kalamandalam-evening",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-art1/1200/800",
+  "organizer": "Kerala Arts Council",
+  "status": "approved",
+  "submittedAt": "2026-12-06T10:00:00Z"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "eventradarindia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EventRadarIndia - a community-driven Indian events discovery platform.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:events": "tsx scripts/validate-events.ts",
+    "process:submission": "tsx scripts/process-submission.ts",
+    "validate:pr": "tsx scripts/validate-pr.ts",
+    "moderation:label": "tsx scripts/moderation-label.ts",
+    "promote": "tsx scripts/promote-events.ts",
+    "seo": "tsx scripts/generate-seo.ts",
+    "worker:dev": "wrangler dev worker/src/index.js",
+    "worker:deploy": "wrangler deploy worker/src/index.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8",
+    "yaml": "^2.6.1"
+  }
+}

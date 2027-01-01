@@ -1,0 +1,23 @@
+{
+  "id": "samvaad-startup-networking-mixer-pune-2027",
+  "title": "Samvaad Startup Networking Mixer",
+  "description": "A relaxed evening mixer for founders, freelancers and investors in Pune. Structured introductions, a short founder story and open networking.",
+  "category": "Business & Networking",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "venue": "The Terrace, Koregaon Park",
+  "address": "North Main Road, Koregaon Park, Pune 411001",
+  "startDate": "2027-01-27",
+  "endDate": "2027-01-27",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/samvaad-mixer",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-networking1/1200/800",
+  "organizer": "Pune Founders Circle",
+  "status": "approved",
+  "submittedAt": "2026-12-19T10:00:00Z"
+}

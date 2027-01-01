@@ -1,0 +1,23 @@
+{
+  "id": "hyderabad-street-photography-walk-hyderabad-2027",
+  "title": "Hyderabad Street Photography Walk",
+  "description": "A guided photo walk through the old city from Charminar to Chowmahalla. Learn composition, light and storytelling. Any camera or phone is welcome.",
+  "category": "Workshops",
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "venue": "Charminar",
+  "address": "Charminar Road, Hyderabad 500002",
+  "startDate": "2027-02-07",
+  "endDate": "2027-02-07",
+  "startTime": "07:00",
+  "endTime": "10:30",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/hyd-photo-walk",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-photo1/1200/800",
+  "organizer": "Deccan Lens Club",
+  "status": "approved",
+  "submittedAt": "2026-12-26T10:00:00Z"
+}

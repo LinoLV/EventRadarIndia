@@ -1,0 +1,23 @@
+{
+  "id": "indian-classical-music-evening-varanasi-2027",
+  "title": "Indian Classical Music Evening",
+  "description": "A sitar and tabla duet on the ghats of Varanasi at sunset. Seating is first come, first served. Arrive early for the best view.",
+  "category": "Music & Concerts",
+  "city": "Varanasi",
+  "state": "Uttar Pradesh",
+  "venue": "Assi Ghat",
+  "address": "Assi Ghat, Varanasi 221001",
+  "startDate": "2027-02-19",
+  "endDate": "2027-02-19",
+  "startTime": "17:00",
+  "endTime": "19:30",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/varanasi-classical-evening",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-music3/1200/800",
+  "organizer": "Kashi Sangeet Trust",
+  "status": "approved",
+  "submittedAt": "2026-12-27T10:00:00Z"
+}

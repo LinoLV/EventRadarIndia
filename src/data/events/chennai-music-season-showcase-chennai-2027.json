@@ -1,0 +1,23 @@
+{
+  "id": "chennai-music-season-showcase-chennai-2027",
+  "title": "Chennai Music Season Showcase",
+  "description": "A curated evening of Carnatic vocal and veena performances by young artists, with a short lec-demi on the ragas of the season.",
+  "category": "Music & Concerts",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
+  "venue": "The Music Academy",
+  "address": "TTK Road, Royapettah, Chennai 600014",
+  "startDate": "2027-01-09",
+  "endDate": "2027-01-09",
+  "startTime": "17:30",
+  "endTime": "20:30",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "paid",
+  "price": 500,
+  "registrationUrl": "https://example.com/chennai-music-showcase",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-music2/1200/800",
+  "organizer": "Madras Music Circle",
+  "status": "approved",
+  "submittedAt": "2026-12-09T10:00:00Z"
+}

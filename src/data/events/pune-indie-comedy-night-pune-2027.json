@@ -1,0 +1,23 @@
+{
+  "id": "pune-indie-comedy-night-pune-2027",
+  "title": "Pune Indie Comedy Night",
+  "description": "A stand-up showcase with five rising comedians from Pune and Mumbai. Uncensored sets, limited seats, and a bar at the venue.",
+  "category": "Entertainment",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "venue": "The Local Theatre",
+  "address": "Kalyani Nagar, Pune 411006",
+  "startDate": "2027-01-16",
+  "endDate": "2027-01-16",
+  "startTime": "20:00",
+  "endTime": "22:00",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "paid",
+  "price": 399,
+  "registrationUrl": "https://example.com/pune-comedy-night",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-comedy1/1200/800",
+  "organizer": "Laughing Loon Productions",
+  "status": "approved",
+  "submittedAt": "2026-12-14T10:00:00Z"
+}

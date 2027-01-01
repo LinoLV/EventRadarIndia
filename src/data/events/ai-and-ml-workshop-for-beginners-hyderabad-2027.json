@@ -1,0 +1,23 @@
+{
+  "id": "ai-and-ml-workshop-for-beginners-hyderabad-2027",
+  "title": "AI and ML Workshop for Beginners",
+  "description": "A hands-on Saturday workshop on Python, machine learning basics and building your first model. Bring a laptop. No prior experience needed. Lunch is included.",
+  "category": "Workshops",
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "venue": "T-Hub",
+  "address": "Raidurg, Hitec City, Hyderabad 500081",
+  "startDate": "2027-01-25",
+  "endDate": "2027-01-25",
+  "startTime": "10:00",
+  "endTime": "17:00",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "free",
+  "price": null,
+  "registrationUrl": "https://example.com/hyd-ai-workshop",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-workshop1/1200/800",
+  "organizer": "Hyderabad Data Circle",
+  "status": "approved",
+  "submittedAt": "2026-12-05T10:00:00Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "national-theatre-festival-delhi-2027",
+  "title": "National Theatre Festival",
+  "description": "Three evenings of contemporary Indian theatre in Hindi, English and Malayalam. Each play is followed by an open discussion with the cast and director.",
+  "category": "Entertainment",
+  "city": "Delhi",
+  "state": "Delhi",
+  "venue": "Shri Ram Centre",
+  "address": "4 Safdar Hashmi Marg, New Delhi 110001",
+  "startDate": "2027-03-19",
+  "endDate": "2027-03-21",
+  "startTime": "18:30",
+  "endTime": "21:30",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "paid",
+  "price": 300,
+  "registrationUrl": "https://example.com/national-theatre-festival",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-theatre1/1200/800",
+  "organizer": "Rangmanch Collective",
+  "status": "approved",
+  "submittedAt": "2026-12-18T10:00:00Z"
+}

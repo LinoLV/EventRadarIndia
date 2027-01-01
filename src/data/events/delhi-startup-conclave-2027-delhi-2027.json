@@ -1,0 +1,23 @@
+{
+  "id": "delhi-startup-conclave-2027-delhi-2027",
+  "title": "Delhi Startup Conclave 2027",
+  "description": "A one-day gathering of early-stage founders, investors and policy makers. Panels on funding, go-to-market and building for Bharat, plus a curated demo alley.",
+  "category": "Business & Networking",
+  "city": "Delhi",
+  "state": "Delhi",
+  "venue": "India Habitat Centre",
+  "address": "Lodhi Road, New Delhi 110003",
+  "startDate": "2027-03-06",
+  "endDate": "2027-03-06",
+  "startTime": "09:30",
+  "endTime": "18:00",
+  "timezone": "Asia/Kolkata",
+  "eventType": "offline",
+  "priceType": "paid",
+  "price": 999,
+  "registrationUrl": "https://example.com/delhi-startup-conclave",
+  "imageUrl": "https://picsum.photos/seed/eventradarindia-business1/1200/800",
+  "organizer": "Capital Founders Network",
+  "status": "approved",
+  "submittedAt": "2026-12-04T10:00:00Z"
+}
