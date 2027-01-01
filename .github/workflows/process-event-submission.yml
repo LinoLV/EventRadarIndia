@@ -1,0 +1,141 @@
+name: Process event submission
+
+# Runs when an anonymous submission arrives as an issue (created by the intake
+# worker or by the GitHub fallback on the submit page). It validates the event,
+# commits the event JSON to a new branch under pending-events/ and opens a
+# pull request for moderation. It never pushes to main.
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: event-submission-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.action == 'opened' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'event-submission')
+    steps:
+      - name: Check issue is an event submission
+        id: check
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: |
+          TITLE="$ISSUE_TITLE"
+          LABELS="$ISSUE_LABELS"
+          if [[ "$TITLE" == "[Event Submission]"* ]] || [[ ",$LABELS," == *",event-submission,"* ]]; then
+            echo "is_submission=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_submission=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4.2.2
+        if: steps.check.outputs.is_submission == 'true'
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4.1.0
+        if: steps.check.outputs.is_submission == 'true'
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check.outputs.is_submission == 'true'
+        run: npm ci
+
+      - name: Parse and validate submission
+        if: steps.check.outputs.is_submission == 'true'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npx tsx scripts/process-submission.ts
+
+      - name: Read result
+        id: meta
+        if: steps.check.outputs.is_submission == 'true'
+        run: |
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('.submission/meta.json', 'utf8'));
+            const out = {
+              valid: String(m.valid),
+              kind: m.kind,
+              branch: m.branch || '',
+              title: m.title,
+              eventId: m.eventId || '',
+            };
+            for (const [k, v] of Object.entries(out)) {
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, k + '=' + String(v).replace(/[\r\n]+/g, ' ') + '\n');
+            }
+          "
+
+      - name: Ensure labels exist
+        if: steps.check.outputs.is_submission == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for pair in "event-submission:fb923c" "needs-review:0e8a16" "approved:16a34a" "rejected:b60205" "duplicate:6e7781" "report:d4a72c"; do
+            name="${pair%%:*}"; color="${pair##*:}"
+            gh label create "$name" --color "$color" --force >/dev/null 2>&1 || true
+          done
+
+      - name: Open review pull request
+        if: steps.check.outputs.is_submission == 'true' && steps.meta.outputs.valid == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          BRANCH: ${{ steps.meta.outputs.branch }}
+          PR_TITLE: ${{ steps.meta.outputs.title }}
+          EVENT_ID: ${{ steps.meta.outputs.eventId }}
+        run: |
+          set -euo pipefail
+          git config user.name "eventradar-bot"
+          git config user.email "eventradar-bot@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "Branch $BRANCH already exists. Skipping duplicate processing."
+            gh issue comment "$ISSUE_NUMBER" --body "This submission was already processed. Review branch: \`$BRANCH\`."
+            exit 0
+          fi
+
+          git checkout -b "$BRANCH"
+          git add "pending-events/$EVENT_ID.json"
+          git commit -m "Add event submission: $PR_TITLE"
+          git push origin "$BRANCH"
+
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "$PR_TITLE" \
+            --body-file .submission/pr-body.md \
+            --label event-submission \
+            --label needs-review)
+
+          gh issue comment "$ISSUE_NUMBER" --body "$(printf 'Automated validation passed.\n\nPull request for moderator review: %s\n\nThe event is published after a moderator adds the `approved` label and merges the pull request.' "$PR_URL")"
+          gh issue edit "$ISSUE_NUMBER" --add-label needs-review >/dev/null 2>&1 || true
+
+      - name: Report validation problems
+        if: steps.check.outputs.is_submission == 'true' && steps.meta.outputs.valid != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          KIND: ${{ steps.meta.outputs.kind }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file .submission/error.md
+          if [ "$KIND" = "duplicate" ]; then
+            gh issue edit "$ISSUE_NUMBER" --add-label duplicate >/dev/null 2>&1 || true
+          else
+            gh issue edit "$ISSUE_NUMBER" --add-label needs-review >/dev/null 2>&1 || true
+          fi
