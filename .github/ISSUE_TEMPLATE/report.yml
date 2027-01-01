@@ -1,0 +1,48 @@
+name: Report an event
+description: Report wrong details, a broken link, a cancelled event or a suspicious listing.
+title: "[Event Report] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep EventRadarIndia accurate.
+        This issue is **public**. Do not include private information.
+        If you are an organizer, you can also submit corrected details from the website.
+  - type: input
+    id: event-link
+    attributes:
+      label: Event link or event ID
+      description: Paste the EventRadarIndia event URL or the event ID.
+      placeholder: https://.../events/event-id
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What is wrong?
+      options:
+        - Incorrect details (date, venue, price or organizer)
+        - Broken or misleading registration link
+        - The event was cancelled or postponed
+        - Spam, fraud or a suspicious listing
+        - Duplicate listing
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe the problem. Add the correct information if you have it.
+      placeholder: The venue changed to ...
+    validations:
+      required: true
+        - length: 10
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public issue
+      options:
+        - label: I understand that this issue is public and contains no private information.
+          required: true
