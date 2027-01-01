@@ -14,7 +14,7 @@ const RULES = [
   },
   {
     title: 'No misleading registration links',
-    body: 'The registration link must lead to the event page or the organizer\u2019s official ticket page. No link shorteners that hide the destination, no redirects to unrelated offers.',
+    body: 'If a registration link is provided, it must lead to the event page or the organizer\u2019s official ticket page. No link shorteners that hide the destination, no redirects to unrelated offers.',
   },
   {
     title: 'No spam',

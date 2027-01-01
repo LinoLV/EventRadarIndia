@@ -297,7 +297,7 @@ export default function EventDetailPage() {
               <div className="mt-6 space-y-3">
                 {expired ? (
                   <span className="btn w-full cursor-not-allowed bg-ink/10 text-ink-muted">This event has ended</span>
-                ) : (
+                ) : event.registrationUrl ? (
                   <a
                     href={event.registrationUrl}
                     target="_blank"
@@ -308,15 +308,21 @@ export default function EventDetailPage() {
                     {event.priceType === 'free' ? 'Register for free' : 'Register or book tickets'}
                     <ArrowUpRightIcon className="h-4 w-4" />
                   </a>
+                ) : (
+                  <div className="rounded-2xl border border-ink/10 bg-cream px-4 py-3 text-center text-sm text-ink-soft">
+                    Contact the organizer for registration details.
+                  </div>
                 )}
                 <button type="button" onClick={onShare} className="btn-outline w-full">
                   <ShareIcon className="h-4 w-4" />
                   Share event
                 </button>
                 {shareMsg && <p className="text-center text-xs font-medium text-saffron-700">{shareMsg}</p>}
-                <p className="text-center text-[11px] leading-relaxed text-ink-muted">
-                  Registration happens on the organizer&apos;s website. EventRadarIndia does not sell tickets.
-                </p>
+                {event.registrationUrl && (
+                  <p className="text-center text-[11px] leading-relaxed text-ink-muted">
+                    Registration happens on the organizer&apos;s website. EventRadarIndia does not sell tickets.
+                  </p>
+                )}
               </div>
             </div>
 

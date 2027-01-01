@@ -144,8 +144,7 @@ function validateSubmission(raw) {
     if (!Number.isFinite(n) || n <= 0 || n > 1000000) errors.price = 'Enter a valid ticket price in rupees.';
     else price = Math.round(n * 100) / 100;
   }
-  if (!s.registrationUrl) errors.registrationUrl = 'A registration link is required.';
-  else if (!isValidUrl(s.registrationUrl)) errors.registrationUrl = 'Enter a full http(s) link.';
+  if (s.registrationUrl && !isValidUrl(s.registrationUrl)) errors.registrationUrl = 'Enter a full http(s) link, or leave it empty.';
   if (s.imageUrl && !isValidUrl(s.imageUrl)) errors.imageUrl = 'Enter a full http(s) image link, or leave it empty.';
   if (s.organizer.length < 2) errors.organizer = 'Enter the organizer name.';
   if (s.organizerWebsite && !isValidUrl(s.organizerWebsite)) errors.organizerWebsite = 'Enter a full http(s) link, or leave it empty.';

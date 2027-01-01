@@ -205,10 +205,8 @@ export function validateSubmission(
     }
   }
 
-  if (!registrationUrl) {
-    errors.registrationUrl = 'A registration or ticket link is required.';
-  } else if (!isValidUrl(registrationUrl)) {
-    errors.registrationUrl = 'Enter a full http(s) link, for example https://example.com/register.';
+  if (registrationUrl && !isValidUrl(registrationUrl)) {
+    errors.registrationUrl = 'Enter a full http(s) link, or leave it empty.';
   }
 
   if (imageUrl && !isValidUrl(imageUrl)) {
@@ -315,7 +313,7 @@ export function validateEventRecord(
     errors.timezone = 'timezone must be Asia/Kolkata.';
   }
 
-  if (obj.organizerWebsite !== undefined && !isValidUrl(asString(obj.organizerWebsite))) {
+  if (obj.organizerWebsite && !isValidUrl(asString(obj.organizerWebsite))) {
     errors.organizerWebsite = 'Enter a full http(s) link, or leave it empty.';
   }
 
@@ -341,7 +339,7 @@ export function validateEventRecord(
     eventType: s.eventType,
     priceType: s.priceType,
     price: s.price,
-    registrationUrl: s.registrationUrl,
+    registrationUrl: s.registrationUrl || undefined,
     imageUrl: s.imageUrl ?? '',
     organizer: s.organizer,
     organizerWebsite: s.organizerWebsite,
@@ -427,7 +425,7 @@ export function buildPendingEvent(
     eventType: submission.eventType,
     priceType: submission.priceType,
     price: submission.priceType === 'paid' ? submission.price ?? null : null,
-    registrationUrl: submission.registrationUrl,
+    ...(submission.registrationUrl ? { registrationUrl: submission.registrationUrl } : {}),
     imageUrl: submission.imageUrl ?? '',
     organizer: submission.organizer,
     ...(submission.organizerWebsite ? { organizerWebsite: submission.organizerWebsite } : {}),

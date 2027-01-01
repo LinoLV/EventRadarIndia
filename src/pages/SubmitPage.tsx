@@ -239,7 +239,7 @@ export default function SubmitPage() {
               <ol className="mx-auto mt-6 max-w-md space-y-3 text-left text-sm text-ink-soft">
                 {[
                   'A bot validates your event and opens a pull request for review.',
-                  'A moderator checks the details and the registration link.',
+                  'A moderator checks the details and the registration link if provided.',
                   'When approved and merged, your event goes live on the site.',
                 ].map((step, i) => (
                   <li key={step} className="flex items-start gap-3">
@@ -621,7 +621,7 @@ export default function SubmitPage() {
 
               <div data-field="registrationUrl">
                 <label htmlFor="registrationUrl" className="field-label">
-                  Registration or ticket link <span className="text-saffron-600">*</span>
+                  Registration or ticket link <span className="text-ink-muted">(optional)</span>
                 </label>
                 <input
                   id="registrationUrl"
@@ -633,7 +633,9 @@ export default function SubmitPage() {
                   className={inputClass(!!errors.registrationUrl)}
                   aria-invalid={!!errors.registrationUrl}
                 />
-                <p className="field-hint">Must start with http:// or https://. This link is shown as the Register button.</p>
+                <p className="field-hint">
+                  Optional. If provided, it must start with http:// or https:// and is shown as the Register button.
+                </p>
                 <ErrorText message={errors.registrationUrl} />
               </div>
 
@@ -791,7 +793,7 @@ export default function SubmitPage() {
                 <CheckIcon className="h-4 w-4 text-green-600" /> Good submissions
               </p>
               <ul className="list-disc space-y-1.5 pl-4">
-                <li>Use a working registration or ticket link.</li>
+                <li>If you include a registration or ticket link, make sure it works.</li>
                 <li>Write a clear description of at least 30 characters.</li>
                 <li>Double-check dates, venue and city.</li>
                 <li>Submit each event only once.</li>

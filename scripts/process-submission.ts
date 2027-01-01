@@ -113,7 +113,7 @@ function main(): void {
           validationNotes: [
             'Schema and required fields: **passed**',
             `Dates: **passed** (${record.startDate}${record.endDate !== record.startDate ? ` to ${record.endDate}` : ''}, not in the past)`,
-            `Registration URL: **passed** (${record.registrationUrl})`,
+            `Registration URL: ${record.registrationUrl ? `**passed** (${record.registrationUrl})` : '**not provided** (optional)'}`,
             `Category, state and event type: **passed**`,
             'Duplicate check: **passed** (no match in published events or pending submissions)',
             'Submitter email: **removed** (not present in the event file)',

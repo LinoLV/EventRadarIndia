@@ -76,7 +76,7 @@ export interface ModerationSummary {
   cityState: string;
   dates: string;
   category: string;
-  registrationUrl: string;
+  registrationUrl?: string;
   organizer: string;
   submittedAt: string;
   validationLines: string[];
@@ -98,7 +98,7 @@ export function buildPrBody(options: {
     `- **City and state:** ${escapeMarkdownLine(record.city)}, ${escapeMarkdownLine(record.state)}`,
     `- **Event date:** ${record.startDate}${record.endDate !== record.startDate ? ` to ${record.endDate}` : ''}`,
     `- **Category:** ${escapeMarkdownLine(record.category)}`,
-    `- **Registration URL:** ${record.registrationUrl}`,
+    `- **Registration URL:** ${record.registrationUrl || 'Not provided'}`,
     `- **Organizer:** ${escapeMarkdownLine(record.organizer)}`,
     `- **Submission timestamp:** ${submittedAt}`,
     ...(issueNumber ? [`- **Source issue:** #${issueNumber}`] : []),
@@ -107,13 +107,19 @@ export function buildPrBody(options: {
     '',
     ...(validationNotes && validationNotes.length > 0
       ? validationNotes.map((n) => `- ${n}`)
-      : ['- Schema: passed', '- Required fields: passed', '- Dates: passed', '- Registration URL: passed', '- Duplicate check: passed']),
+      : [
+          '- Schema: passed',
+          '- Required fields: passed',
+          '- Dates: passed',
+          '- Registration URL: optional / passed',
+          '- Duplicate check: passed',
+        ]),
     ...(duplicateOf ? [`- Duplicate check: **possible duplicate of \`${duplicateOf}\`**`] : []),
     '',
     '### Moderator checklist',
     '',
     '- [ ] Event details are accurate and complete.',
-    '- [ ] Registration link works and points to the event.',
+    '- [ ] If a registration link is provided, it works and points to the event.',
     '- [ ] No spam, fraud or misleading content.',
     '- [ ] Add the `approved` label, then merge this pull request to publish.',
     '',

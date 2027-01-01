@@ -1,2 +1,3 @@
 blank_issues_enabled: true
 # Event submissions go through the Submit an Event form on the website.
+# This file only enables blank issues, which the website's GitHub fallback needs.

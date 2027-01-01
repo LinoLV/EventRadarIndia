@@ -19,7 +19,7 @@ export interface EventRecord {
   eventType: EventType;
   priceType: PriceType;
   price: number | null;
-  registrationUrl: string;
+  registrationUrl?: string;
   imageUrl: string;
   organizer: string;
   organizerWebsite?: string;
@@ -44,7 +44,7 @@ export interface EventSubmission {
   eventType: EventType;
   priceType: PriceType;
   price: number | null;
-  registrationUrl: string;
+  registrationUrl?: string;
   imageUrl?: string;
   organizer: string;
   organizerWebsite?: string;

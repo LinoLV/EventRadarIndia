@@ -55,7 +55,9 @@ afterAll(() => {
     try {
       if (!existsSync(dir)) continue;
       for (const f of readdirSync(dir)) {
-        if (f.startsWith('script-test-riverfront-yoga')) unlinkSync(`${dir}/${f}`);
+        if (f.startsWith('script-test-riverfront-yoga') || f.startsWith('script-test-no-registration-link')) {
+          unlinkSync(`${dir}/${f}`);
+        }
       }
     } catch {
     }
@@ -221,6 +223,33 @@ describe('scripts/promote-events.ts', () => {
     const validate = run('npx tsx scripts/validate-events.ts');
     expect(validate.status).toBe(0);
     expect(validate.stdout).toContain('All events are valid.');
+  });
+
+  it('promotes and validates a pending event without a registration link', () => {
+    const base = JSON.parse(readFileSync(`src/data/events/${eventId}.json`, 'utf8'));
+    const noLinkId = 'script-test-no-registration-link';
+    const pendingPath = `pending-events/${noLinkId}.json`;
+    const publishedPath = `src/data/events/${noLinkId}.json`;
+    const record = {
+      ...base,
+      id: noLinkId,
+      title: 'Script Test Riverfront Yoga Without Link',
+      status: 'pending',
+      submittedAt: '2027-01-01T10:00:00Z',
+    };
+    delete record.registrationUrl;
+    writeFileSync(pendingPath, JSON.stringify(record, null, 2) + '\n', 'utf8');
+    try {
+      const promote = run('npx tsx scripts/promote-events.ts');
+      expect(promote.status).toBe(0);
+      expect(promote.stdout).toContain(`Published ${noLinkId}`);
+      const validate = run('npx tsx scripts/validate-events.ts');
+      expect(validate.status).toBe(0);
+      expect(validate.stdout).toContain('All events are valid.');
+    } finally {
+      if (existsSync(pendingPath)) unlinkSync(pendingPath);
+      if (existsSync(publishedPath)) unlinkSync(publishedPath);
+    }
   });
 
   it('skips invalid pending files and leaves them in place', () => {

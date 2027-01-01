@@ -91,7 +91,7 @@ export function eventJsonLd(event: EventRecord, url: string): Record<string, unk
         : 'https://schema.org/OfflineEventAttendanceMode';
   const location =
     event.eventType === 'online'
-      ? { '@type': 'VirtualLocation', url: event.registrationUrl }
+      ? { '@type': 'VirtualLocation', url: event.registrationUrl || url }
       : {
           '@type': 'Place',
           name: event.venue,
@@ -124,7 +124,7 @@ export function eventJsonLd(event: EventRecord, url: string): Record<string, unk
             price: '0',
             priceCurrency: 'INR',
             availability: 'https://schema.org/InStock',
-            url: event.registrationUrl,
+            url: event.registrationUrl || url,
             validFrom: event.submittedAt,
           },
         }
@@ -135,7 +135,7 @@ export function eventJsonLd(event: EventRecord, url: string): Record<string, unk
             price: event.price ?? undefined,
             priceCurrency: 'INR',
             availability: 'https://schema.org/InStock',
-            url: event.registrationUrl,
+            url: event.registrationUrl || url,
             validFrom: event.submittedAt,
           },
         }),

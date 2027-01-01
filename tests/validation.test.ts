@@ -124,7 +124,6 @@ describe('validateSubmission', () => {
         venue: '',
         startDate: '',
         endDate: '',
-        registrationUrl: '',
         organizer: '',
         submitterEmail: '',
       }),
@@ -139,7 +138,6 @@ describe('validateSubmission', () => {
       'state',
       'venue',
       'startDate',
-      'registrationUrl',
       'organizer',
       'submitterEmail',
     ]) {
@@ -179,13 +177,34 @@ describe('validateSubmission', () => {
     expect(res.value?.startTime).toBeUndefined();
   });
 
-  it('rejects bad registration and image URLs', () => {
-    for (const bad of ['javascript:alert(1)', 'ftp://example.com', 'not a url', '']) {
+  it('treats the registration link as optional and rejects bad URLs when provided', () => {
+    for (const bad of ['javascript:alert(1)', 'ftp://example.com', 'not a url']) {
       expect(validateSubmission(raw({ registrationUrl: bad }), { today: TODAY }).errors.registrationUrl, bad).toBeTruthy();
+    }
+    for (const empty of ['', undefined]) {
+      const res = validateSubmission(raw({ registrationUrl: empty }), { today: TODAY });
+      expect(res.valid).toBe(true);
+      expect(res.value?.registrationUrl).toBe('');
     }
     expect(validateSubmission(raw({ imageUrl: 'javascript:alert(1)' }), { today: TODAY }).errors.imageUrl).toBeTruthy();
     expect(validateSubmission(raw({ imageUrl: '' }), { today: TODAY }).valid).toBe(true);
     expect(validateSubmission(raw({ organizerWebsite: 'nope' }), { today: TODAY }).errors.organizerWebsite).toBeTruthy();
+  });
+
+  it('allows published and pending event records without a registrationUrl', () => {
+    const base: Record<string, unknown> = {
+      ...raw({ registrationUrl: '' }),
+      id: 'no-registration-link-test',
+      timezone: 'Asia/Kolkata',
+      status: 'approved',
+      submittedAt: '2027-01-01T10:00:00Z',
+    };
+    delete base.submitterEmail;
+    const res = validateEventRecord(base, { mode: 'published', today: TODAY });
+    expect(res.valid).toBe(true);
+    expect(res.value?.registrationUrl).toBeUndefined();
+    const { json } = buildPendingEvent({ ...res.value!, submitterEmail: 'person@example.com' });
+    expect(json).not.toContain('registrationUrl');
   });
 
   it('rejects invalid enumerations and lengths', () => {

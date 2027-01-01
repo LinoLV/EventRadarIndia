@@ -142,6 +142,16 @@ describe('intake worker', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('accepts a submission without a registration link', async () => {
+    const res = await worker.fetch(post(validBody({ submission: submission({ registrationUrl: '' }) })), ENV);
+    expect(res.status).toBe(201);
+    const data = await res.json();
+    expect(data.ok).toBe(true);
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const parsed = parseIssueBody(JSON.parse(String(init.body)).body);
+    expect(validateSubmission(parsed.submission, { today: '2027-01-01' }).valid).toBe(true);
+  });
+
   it('opens a GitHub issue with the submission label and machine-readable payload', async () => {
     const sub = submission();
     const res = await worker.fetch(post(validBody({ submission: sub })), ENV);
