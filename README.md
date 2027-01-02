@@ -8,7 +8,6 @@ and anyone can submit an event — no account, no login, no cost.
 - Website: static React app hosted on **GitHub Pages**
 - Data: JSON files committed to the repository (no database)
 - Moderation: **GitHub issues → pull requests → human approval → merge**
-- Intake: a small **Cloudflare Worker** holds a fine-grained GitHub token server-side, so visitors never touch GitHub
 - Automation: **GitHub Actions** validate every submission and deploy the site
 
 ---
